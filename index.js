@@ -68,7 +68,7 @@ export class Client {
     const headers = {
       'Authorization': 'Bearer ' + this.#key,
       'Api-Version': version,
-      'User-Agent': 'platform-node/0.1.0 (JavaScript ' + runtime + ')',
+      'User-Agent': 'platform-node/0.2.0 (JavaScript ' + runtime + ')',
       'Accept': 'application/json, application/problem+json'
     };
     let body, key;
@@ -98,6 +98,12 @@ export class Client {
       if (response.ok) {
         if (payload?.ok !== true || payload.operation !== operation || !Object.hasOwn(payload, 'data')) {
           throw new InvalidResponseError('Unexpected API response', key);
+        }
+        if (operation === 'contacts.create' && fields.properties !== undefined) {
+          const props = payload.data?.properties;
+          if (!props || typeof props !== 'object' || Array.isArray(props)) {
+            throw new InvalidResponseError('Server did not return contact properties', key);
+          }
         }
         return payload.data;
       }

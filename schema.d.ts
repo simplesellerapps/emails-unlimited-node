@@ -64,6 +64,14 @@ export type TransactionalMessageReceipt = {
 };
 
 export type ContactCreateRequest = {
+    /**
+     * Merge custom fields by key. Omit to keep existing values or send null for a key to clear it. New keys infer text, number, boolean, date, datetime, text_list or json by default. Existing types are stable. A mismatch or unknown key in strict mode returns 422.
+     */
+    properties?: {
+        [key: string]: string | number | boolean | Array<string | number | boolean> | {
+            [key: string]: unknown;
+        } | null;
+    };
     email: string;
     first_name?: string;
     last_name?: string;
@@ -80,6 +88,14 @@ export type ContactCreateRequest = {
 };
 
 export type Contact = {
+    /**
+     * Custom field values by workspace key. Unset keys and private system metadata are omitted.
+     */
+    properties?: {
+        [key: string]: string | number | boolean | Array<string> | {
+            [key: string]: unknown;
+        };
+    };
     id: string;
     email: string;
     first_name?: string | null;

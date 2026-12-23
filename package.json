@@ -1,6 +1,6 @@
 {
   "name": "@simplesellerapps/emails-unlimited",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Emailing Unlimited contact sync and API client for server-side JavaScript and TypeScript",
   "type": "module",
   "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
